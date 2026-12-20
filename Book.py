@@ -6,11 +6,7 @@ class Book(Item):
         self.author = author
         
     def __str__(self):
-        if self.checked_out == True:
-            status = "Not Available"
-        else:
-            status = "Available"
-        return f"{self.title} by {self.author} ({status})"
+        return f"{self.title} by {self.author} ({self.status()})"
 
     def __eq__(self, other):
         if not isinstance(other, Book):
@@ -24,6 +20,9 @@ class Book(Item):
     def __repr__(self):
         return f"Book('{self.title}', '{self.author}')"
 
-        
-books = [Book("Dune", "Herbert"), Book("Atomic Habits", "Clear")]
-print(books)
+    def loan_days(self):
+        return 21
+    
+if __name__ == "__main__":
+    books = [Book("Dune", "Herbert"), Book("Atomic Habits", "Clear")]
+    print(books)

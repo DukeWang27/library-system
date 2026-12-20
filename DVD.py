@@ -6,12 +6,8 @@ class DVD(Item):
         self.minutes = minutes
 
     def __str__(self):
-        return f"{self.title} directed by {self.director}, {self.minutes} min ({self.status})"
+        return f"{self.title} directed by {self.director}, {self.minutes} min ({self.status()})"
 
+    def loan_days(self):
+        return 7
 
-if __name__ == "__main__":
-    d = DVD("Inception", "Nolan", 148)
-    print(d)
-    d.checkout()
-    d.checkout()      # should say not available
-    print(d)

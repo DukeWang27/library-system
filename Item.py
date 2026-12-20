@@ -1,4 +1,6 @@
-class Item:
+from abc import ABC, abstractmethod
+
+class Item(ABC):
     def __init__(self, title):
         self.title = title
         self.checked_out = False
@@ -22,3 +24,10 @@ class Item:
              return "Not Available"
         else:
             return "Available"
+
+    @abstractmethod
+    def loan_days(self):
+        pass
+
+if __name__ == "__main__":
+    i = Item("Mystery thing")
