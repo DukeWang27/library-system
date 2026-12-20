@@ -1,24 +1,10 @@
-class Book:
+from Item import Item
+
+class Book(Item):
     def __init__(self, title, author):
-        self.title = title
+        super().__init__(title)
         self.author = author
-        self.checked_out = False 
-
-    def checkout(self):
-        if self.checked_out == False:
-            self.checked_out = True
-            print(f"Thanks for borrowing {self.title}, happy reading")
-        else:
-            print(f"The book {self.title} that you selected is not available currently")
-
-
-    def return_item(self):
-        if self.checked_out == True:
-            self.checked_out = False
-            print(f"Thanks for returning {self.title} by {self.author} we hope you enjoyed it")
-        else:
-            print(f"The book {self.title} that you selected is already in stock")
-
+        
     def __str__(self):
         if self.checked_out == True:
             status = "Not Available"
