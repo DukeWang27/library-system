@@ -1,5 +1,5 @@
 from abc import ABC, abstractmethod
-
+from exceptions import AlreadyCheckedOut, NotCheckedOut
 class Item(ABC):
     def __init__(self, title):
         self.title = title
@@ -10,15 +10,14 @@ class Item(ABC):
                 self.checked_out = True
                 print(f"Thanks for borrowing {self.title}, happy reading")
             else:
-                print(f"The item {self.title} that you selected is not available currently")
-    
+                raise AlreadyCheckedOut(f"{self.title} is already checked out")
+            
     def return_item(self):
         if self.checked_out == True:
             self.checked_out = False
             print(f"Thanks for returning {self.title} we hope you enjoyed it")
         else:
-            print(f"The item {self.title} that you selected is already in stock")
-
+            raise NotCheckedOut(f"{self.title} is not checked out")
     def status(self):
         if self.checked_out == True:
              return "Not Available"
@@ -29,5 +28,3 @@ class Item(ABC):
     def loan_days(self):
         pass
 
-if __name__ == "__main__":
-    i = Item("Mystery thing")

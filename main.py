@@ -1,6 +1,15 @@
 from Book import Book
 from DVD import DVD
+from exceptions import LibraryError
 
-items = [Book("Dune", "Herbert"), DVD("Inception", "Nolan", 148)]
-for item in items:
-    print(item, "→", item.loan_days(), "days")
+d = DVD("Inception", "Nolan", 148)
+d.checkout()
+
+try:
+    d.checkout()
+except LibraryError as e:
+    print("Error:", e)
+
+
+
+print("Program keeps running!")

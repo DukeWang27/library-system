@@ -11,3 +11,5 @@ class DVD(Item):
     def loan_days(self):
         return 7
 
+    def __repr__(self):
+        return f"DVD('{self.title}', '{self.author}')"
