@@ -1,15 +1,23 @@
 from Book import Book
 from DVD import DVD
-from exceptions import LibraryError
+from Library import Library
+from exceptions import ItemNotFound
 
-d = DVD("Inception", "Nolan", 148)
-d.checkout()
+lib = Library()
+lib.add(Book("Dune", "Herbert"))
+lib.add(DVD("Inception", "Nolan", 148))
+
+print(len(lib))
+print(lib[0])
+print("Dune" in lib)
+print("Matrix" in lib)
+
+for item in lib:
+    print(item)
+
+print(lib.find("Inception"))
 
 try:
-    d.checkout()
-except LibraryError as e:
+    lib.find("Matrix")
+except ItemNotFound as e:
     print("Error:", e)
-
-
-
-print("Program keeps running!")

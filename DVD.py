@@ -12,4 +12,4 @@ class DVD(Item):
         return 7
 
     def __repr__(self):
-        return f"DVD('{self.title}', '{self.author}')"
+        return f"DVD('{self.title}', '{self.director}', {self.minutes})"

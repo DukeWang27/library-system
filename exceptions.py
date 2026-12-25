@@ -6,3 +6,6 @@ class AlreadyCheckedOut(LibraryError):
 
 class NotCheckedOut(LibraryError):
     pass
+
+class ItemNotFound(LibraryError):
+    pass
